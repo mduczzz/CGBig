@@ -1,4 +1,3 @@
-// view/GiaoDienView.java
 package view;
 
 import model.GiaoDich;
@@ -9,56 +8,58 @@ public class GiaoDienView {
     private SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
     public void hienThiMenuChinh() {
-        System.out.println("\n" + "═".repeat(70));
-        System.out.println("            🏦  QUẢN LÝ CHI TIÊU CÁ NHÂN  🏦");
-        System.out.println("═".repeat(70));
-        System.out.println("1.  ➕ THÊM GIAO DỊCH         | 2.  📋 XEM DANH SÁCH");
-        System.out.println("3.  📊 XEM THEO DANH MỤC     | 4.  🗑️  XÓA GIAO DỊCH");
-        System.out.println("5.  ✏️  SỬA GIAO DỊCH         | 6.  📈 THỐNG KÊ");
-        System.out.println("7.  🔍 TÌM KIẾM              | 8.  📅 LỌC THEO NGÀY");
-        System.out.println("9.  🎯 ĐẶT NGÂN SÁCH          | 10. 💰 QUẢN LÝ VÍ");
-        System.out.println("11. 🎯 MỤC TIÊU TIẾT KIỆM     | 12. 📤 XUẤT BÁO CÁO");
-        System.out.println("0.  🚪 THOÁT");
-        System.out.println("═".repeat(70));
+        System.out.println("\n" + "=".repeat(70));
+        System.out.println("               QUAN LY CHI TIEU CA NHAN");
+        System.out.println("=".repeat(70));
+        System.out.println("1.  THEM GIAO DICH         | 2.  XEM DANH SACH");
+        System.out.println("3.  XEM THEO DANH MUC      | 4.  XOA GIAO DICH");
+        System.out.println("5.  SUA GIAO DICH          | 6.  THONG KE");
+        System.out.println("7.  TIM KIEM               | 8.  LOC THEO NGAY");
+        System.out.println("9.  DAT NGAN SACH          | 10. QUAN LY VI");
+        System.out.println("11. MUC TIEU TIET KIEM     | 12. XUAT BAO CAO");
+        System.out.println("0.  THOAT");
+        System.out.println("=".repeat(70));
     }
 
     public void hienThiDanhSachGiaoDich(List<GiaoDich> danhSach) {
         if (danhSach.isEmpty()) {
-            System.out.println("\n📭 Chưa có giao dịch nào!");
+            System.out.println("\nChua co giao dich nao!");
             return;
         }
 
-        System.out.println("\n" + "━".repeat(90));
-        System.out.printf("│ %-4s │ %-18s │ %-12s │ %-15s │ %-20s │\n",
-                "ID", "NGÀY GIỜ", "SỐ TIỀN", "DANH MỤC", "MÔ TẢ");
-        System.out.println("━".repeat(90));
+        System.out.println("\n" + "-".repeat(90));
+        System.out.printf("| %-4s | %-18s | %-12s | %-15s | %-20s |\n",
+                "ID", "NGAY GIO", "SO TIEN", "DANH MUC", "MO TA");
+        System.out.println("-".repeat(90));
 
         for (GiaoDich gd : danhSach) {
-            System.out.printf("│ %-4d │ %-18s │ %,-12.0f₫ │ %-15s │ %-20s │\n",
+            String moTaHienThi = gd.getMoTa().length() > 20
+                    ? gd.getMoTa().substring(0, 17) + "..."
+                    : gd.getMoTa();
+            System.out.printf("| %-4d | %-18s | %,-12.0fd | %-15s | %-20s |\n",
                     gd.getId(),
                     sdf.format(gd.getNgayTao()),
                     gd.getSoTien(),
                     gd.getDanhMuc(),
-                    gd.getMoTa().length() > 20 ? gd.getMoTa().substring(0, 17) + "..." : gd.getMoTa()
-            );
+                    moTaHienThi);
         }
-        System.out.println("━".repeat(90));
-        System.out.printf("│ Tổng số: %d giao dịch                                        │\n", danhSach.size());
-        System.out.println("━".repeat(90));
+        System.out.println("-".repeat(90));
+        System.out.printf("| Tong so: %d giao dich\n", danhSach.size());
+        System.out.println("-".repeat(90));
     }
 
     public void hienThiChiTietGiaoDich(GiaoDich gd) {
-        System.out.println("\n📄 CHI TIẾT GIAO DỊCH");
-        System.out.println("─".repeat(40));
-        System.out.println("ID: " + gd.getId());
-        System.out.println("Ngày: " + sdf.format(gd.getNgayTao()));
-        System.out.println("Số tiền: " + String.format("%,.0f", gd.getSoTien()) + "₫");
-        System.out.println("Danh mục: " + gd.getDanhMuc());
-        System.out.println("Mô tả: " + gd.getMoTa());
-        System.out.println("Phương thức: " + gd.getPhuongThucThanhToan());
+        System.out.println("\nCHI TIET GIAO DICH");
+        System.out.println("-".repeat(40));
+        System.out.println("ID        : " + gd.getId());
+        System.out.println("Ngay      : " + sdf.format(gd.getNgayTao()));
+        System.out.println("So tien   : " + String.format("%,.0fd", gd.getSoTien()));
+        System.out.println("Danh muc  : " + gd.getDanhMuc());
+        System.out.println("Mo ta     : " + gd.getMoTa());
+        System.out.println("Phuong thuc: " + gd.getPhuongThucThanhToan());
         if (gd.getGhiChu() != null && !gd.getGhiChu().isEmpty()) {
-            System.out.println("Ghi chú: " + gd.getGhiChu());
+            System.out.println("Ghi chu   : " + gd.getGhiChu());
         }
-        System.out.println("─".repeat(40));
+        System.out.println("-".repeat(40));
     }
 }

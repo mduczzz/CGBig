@@ -1,4 +1,3 @@
-// model/NguoiDung.java
 package model;
 
 import java.util.ArrayList;
@@ -22,11 +21,9 @@ public class NguoiDung {
         this.danhSachVi = new ArrayList<>();
         this.mucTieuTietKiem = new ArrayList<>();
 
-        // Tạo ví mặc định
-        danhSachVi.add(new ViTien("Ví chính", "Tiền mặt", thuNhapHangThang));
+        danhSachVi.add(new ViTien("Vi chinh", "Tien mat", thuNhapHangThang));
     }
 
-    // Getters và Setters
     public String getTen() { return ten; }
     public void setTen(String ten) { this.ten = ten; }
 
@@ -55,7 +52,6 @@ public class NguoiDung {
         mucTieuTietKiem.add(mucTieu);
     }
 
-    // Lớp con cho mục tiêu tiết kiệm
     public static class MucTieuTietKiem {
         private String tenMucTieu;
         private double soTienCan;
@@ -69,7 +65,6 @@ public class NguoiDung {
             this.hanHoanThanh = hanHoanThanh;
         }
 
-        // Getters và Setters
         public String getTenMucTieu() { return tenMucTieu; }
         public double getSoTienCan() { return soTienCan; }
         public double getSoTienDaCo() { return soTienDaCo; }

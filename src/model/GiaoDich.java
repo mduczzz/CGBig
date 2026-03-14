@@ -1,4 +1,3 @@
-// model/GiaoDich.java
 package model;
 
 import java.util.Date;
@@ -28,7 +27,6 @@ public class GiaoDich {
         this.ngayTao = new Date();
     }
 
-    // Getters và Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
@@ -45,7 +43,9 @@ public class GiaoDich {
     public void setNgayTao(Date ngayTao) { this.ngayTao = ngayTao; }
 
     public String getPhuongThucThanhToan() { return phuongThucThanhToan; }
-    public void setPhuongThucThanhToan(String phuongThucThanhToan) { this.phuongThucThanhToan = phuongThucThanhToan; }
+    public void setPhuongThucThanhToan(String phuongThucThanhToan) {
+        this.phuongThucThanhToan = phuongThucThanhToan;
+    }
 
     public String getGhiChu() { return ghiChu; }
     public void setGhiChu(String ghiChu) { this.ghiChu = ghiChu; }
@@ -53,33 +53,33 @@ public class GiaoDich {
     @Override
     public String toString() {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-        return String.format("ID: %d | Ngày: %s | Số tiền: %,.0f₫ | Danh mục: %s | Mô tả: %s | TT: %s",
+        return String.format("ID: %d | Ngay: %s | So tien: %,.0fd | Danh muc: %s | Mo ta: %s | TT: %s",
                 id, sdf.format(ngayTao), soTien, danhMuc, moTa, phuongThucThanhToan);
     }
 
     public String toFileString() {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-        return id + ";" + soTien + ";" + danhMuc + ";" + moTa + ";" +
-                sdf.format(ngayTao) + ";" + phuongThucThanhToan + ";" +
-                (ghiChu != null ? ghiChu : "");
+        return id + ";" + soTien + ";" + danhMuc + ";" + moTa + ";"
+                + sdf.format(ngayTao) + ";" + phuongThucThanhToan + ";"
+                + (ghiChu != null ? ghiChu : "");
     }
 
     public static GiaoDich fromFileString(String line) {
-        String[] parts = line.split(";");
+        String[] parts = line.split(";", -1);
         GiaoDich gd = new GiaoDich();
-        gd.setId(Integer.parseInt(parts[0]));
-        gd.setSoTien(Double.parseDouble(parts[1]));
-        gd.setDanhMuc(parts[2]);
-        gd.setMoTa(parts[3]);
+        gd.setId(Integer.parseInt(parts[0].trim()));
+        gd.setSoTien(Double.parseDouble(parts[1].trim()));
+        gd.setDanhMuc(parts[2].trim());
+        gd.setMoTa(parts[3].trim());
         try {
             SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-            gd.setNgayTao(sdf.parse(parts[4]));
+            gd.setNgayTao(sdf.parse(parts[4].trim()));
         } catch (Exception e) {
             gd.setNgayTao(new Date());
         }
-        gd.setPhuongThucThanhToan(parts[5]);
-        if (parts.length > 6) {
-            gd.setGhiChu(parts[6]);
+        gd.setPhuongThucThanhToan(parts[5].trim());
+        if (parts.length > 6 && !parts[6].trim().isEmpty()) {
+            gd.setGhiChu(parts[6].trim());
         }
         return gd;
     }

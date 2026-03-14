@@ -1,4 +1,3 @@
-// controller/ThongKeController.java
 package controller;
 
 import model.GiaoDich;
@@ -6,13 +5,10 @@ import model.DanhMuc;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Date;
 
 public class ThongKeController {
     private List<GiaoDich> danhSachGiaoDich;
-    private SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
     public ThongKeController(List<GiaoDich> danhSachGiaoDich) {
         this.danhSachGiaoDich = danhSachGiaoDich;
@@ -20,23 +16,17 @@ public class ThongKeController {
 
     public void hienThiThongKe() {
         if (danhSachGiaoDich.isEmpty()) {
-            System.out.println("\n📊 Chưa có dữ liệu để thống kê!");
+            System.out.println("\nChua co du lieu de thong ke!");
             return;
         }
 
-        System.out.println("\n" + "📈 THỐNG KÊ CHI TIÊU".center(60));
-        System.out.println("═".repeat(60));
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("               THONG KE CHI TIEU");
+        System.out.println("=".repeat(60));
 
-        // Thống kê tổng quan
         thongKeTongQuan();
-
-        // Thống kê theo danh mục
         thongKeTheoDanhMuc();
-
-        // Thống kê theo tháng
         thongKeTheoThang();
-
-        // So sánh với ngân sách
         soSanhNganSach();
     }
 
@@ -55,74 +45,67 @@ public class ThongKeController {
                 caoNhat = soTien;
                 gdCaoNhat = gd;
             }
-
             if (soTien < thapNhat) {
                 thapNhat = soTien;
                 gdThapNhat = gd;
             }
         }
 
-        System.out.println("\n📊 TỔNG QUAN:");
-        System.out.printf("  • Tổng số giao dịch: %d\n", danhSachGiaoDich.size());
-        System.out.printf("  • Tổng chi tiêu: %,.0f₫\n", tongChiTieu);
-        System.out.printf("  • Trung bình/giao dịch: %,.0f₫\n", tongChiTieu / danhSachGiaoDich.size());
+        System.out.println("\nTONG QUAN:");
+        System.out.printf("  Tong so giao dich    : %d\n", danhSachGiaoDich.size());
+        System.out.printf("  Tong chi tieu        : %,.0fd\n", tongChiTieu);
+        System.out.printf("  Trung binh/giao dich : %,.0fd\n", tongChiTieu / danhSachGiaoDich.size());
 
         if (gdCaoNhat != null) {
-            System.out.printf("  • Chi tiêu cao nhất: %,.0f₫ (%s)\n",
-                    caoNhat, gdCaoNhat.getMoTa());
+            System.out.printf("  Chi tieu cao nhat    : %,.0fd (%s)\n", caoNhat, gdCaoNhat.getMoTa());
         }
-
         if (gdThapNhat != null && thapNhat != Double.MAX_VALUE) {
-            System.out.printf("  • Chi tiêu thấp nhất: %,.0f₫ (%s)\n",
-                    thapNhat, gdThapNhat.getMoTa());
+            System.out.printf("  Chi tieu thap nhat   : %,.0fd (%s)\n", thapNhat, gdThapNhat.getMoTa());
         }
     }
 
     private void thongKeTheoDanhMuc() {
-        System.out.println("\n📊 THEO DANH MỤC:");
+        System.out.println("\nTHEO DANH MUC:");
 
         Map<String, Double> tongTheoDanhMuc = new HashMap<>();
         Map<String, Integer> demTheoDanhMuc = new HashMap<>();
 
         for (GiaoDich gd : danhSachGiaoDich) {
-            String danhMuc = gd.getDanhMuc();
-            tongTheoDanhMuc.put(danhMuc,
-                    tongTheoDanhMuc.getOrDefault(danhMuc, 0.0) + gd.getSoTien());
-            demTheoDanhMuc.put(danhMuc,
-                    demTheoDanhMuc.getOrDefault(danhMuc, 0) + 1);
+            String dm = gd.getDanhMuc();
+            tongTheoDanhMuc.put(dm, tongTheoDanhMuc.getOrDefault(dm, 0.0) + gd.getSoTien());
+            demTheoDanhMuc.put(dm, demTheoDanhMuc.getOrDefault(dm, 0) + 1);
         }
 
         for (Map.Entry<String, Double> entry : tongTheoDanhMuc.entrySet()) {
-            String danhMuc = entry.getKey();
+            String dm = entry.getKey();
             double tong = entry.getValue();
-            int dem = demTheoDanhMuc.get(danhMuc);
-
-            System.out.printf("  • %-15s: %3d gd | %,.0f₫ | TB: %,.0f₫\n",
-                    danhMuc, dem, tong, tong / dem);
+            int dem = demTheoDanhMuc.get(dm);
+            System.out.printf("  %-15s: %3d gd | %,.0fd | TB: %,.0fd\n",
+                    dm, dem, tong, tong / dem);
         }
     }
 
     private void thongKeTheoThang() {
-        System.out.println("\n📊 THEO THÁNG:");
+        System.out.println("\nTHEO THANG:");
 
         Map<String, Double> tongTheoThang = new HashMap<>();
         Calendar cal = Calendar.getInstance();
 
         for (GiaoDich gd : danhSachGiaoDich) {
             cal.setTime(gd.getNgayTao());
-            String thang = String.format("%02d/%d", cal.get(Calendar.MONTH) + 1, cal.get(Calendar.YEAR));
-
-            tongTheoThang.put(thang,
-                    tongTheoThang.getOrDefault(thang, 0.0) + gd.getSoTien());
+            String thang = String.format("%02d/%d",
+                    cal.get(Calendar.MONTH) + 1,
+                    cal.get(Calendar.YEAR));
+            tongTheoThang.put(thang, tongTheoThang.getOrDefault(thang, 0.0) + gd.getSoTien());
         }
 
         for (Map.Entry<String, Double> entry : tongTheoThang.entrySet()) {
-            System.out.printf("  • Tháng %s: %,.0f₫\n", entry.getKey(), entry.getValue());
+            System.out.printf("  Thang %s: %,.0fd\n", entry.getKey(), entry.getValue());
         }
     }
 
     private void soSanhNganSach() {
-        System.out.println("\n📊 SO SÁNH VỚI NGÂN SÁCH:");
+        System.out.println("\nSO SANH VOI NGAN SACH:");
 
         Map<String, Double> chiTieuTheoDanhMuc = new HashMap<>();
         for (GiaoDich gd : danhSachGiaoDich) {
@@ -131,23 +114,26 @@ public class ThongKeController {
         }
 
         for (DanhMuc dm : DanhMuc.DANH_MUC_MAC_DINH) {
-            double daChi = chiTieuTheoDanhMuc.getOrDefault(dm.getTenDanhMuc(), 0.0);
+            double daChi   = chiTieuTheoDanhMuc.getOrDefault(dm.getTenDanhMuc(), 0.0);
             double nganSach = dm.getNganSach();
+
+            if (nganSach <= 0) continue;
+
             double phanTram = (daChi / nganSach) * 100;
 
             String trangThai;
             if (phanTram < 50) {
-                trangThai = "✅ Tốt";
+                trangThai = "Tot";
             } else if (phanTram < 80) {
-                trangThai = "⚠️ Ổn";
+                trangThai = "On";
             } else if (phanTram < 100) {
-                trangThai = "⚠️ Gần hết";
+                trangThai = "Gan het";
             } else {
-                trangThai = "❌ Vượt";
+                trangThai = "Vuot ngan sach";
             }
 
-            System.out.printf("  • %s %-15s: %,.0f₫ / %,.0f₫ (%.1f%%) %s\n",
-                    dm.getIcon(), dm.getTenDanhMuc(), daChi, nganSach, phanTram, trangThai);
+            System.out.printf("  %-15s: %,.0fd / %,.0fd (%.1f%%) - %s\n",
+                    dm.getTenDanhMuc(), daChi, nganSach, phanTram, trangThai);
         }
     }
 }

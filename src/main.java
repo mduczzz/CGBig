@@ -1,7 +1,7 @@
-
 import view.GiaoDienView;
 import controller.GiaoDichController;
 import controller.FileController;
+import controller.ThongKeController;
 import java.util.Scanner;
 
 public class Main {
@@ -11,23 +11,21 @@ public class Main {
     private static FileController fileController = new FileController();
 
     public static void main(String[] args) {
-        // Tải dữ liệu từ file khi khởi động
         giaoDichController.setDanhSachGiaoDich(fileController.docDuLieuTuFile());
 
         int luaChon;
         do {
             giaoDienView.hienThiMenuChinh();
-            System.out.print("🔹 Nhập lựa chọn: ");
+            System.out.print("Nhap lua chon: ");
             luaChon = scanner.nextInt();
-            scanner.nextLine(); // Clear buffer
+            scanner.nextLine();
 
             xuLyLuaChon(luaChon);
 
         } while (luaChon != 0);
 
-        // Lưu dữ liệu khi thoát
         fileController.ghiDuLieuRaFile(giaoDichController.getDanhSachGiaoDich());
-        System.out.println("👋 Tạm biệt! Hẹn gặp lại!");
+        System.out.println("Tam biet! Hen gap lai!");
         scanner.close();
     }
 
@@ -49,7 +47,8 @@ public class Main {
                 giaoDichController.suaGiaoDich();
                 break;
             case 6:
-                ThongKeController thongKeController = new ThongKeController(giaoDichController.getDanhSachGiaoDich());
+                ThongKeController thongKeController =
+                        new ThongKeController(giaoDichController.getDanhSachGiaoDich());
                 thongKeController.hienThiThongKe();
                 break;
             case 7:
@@ -62,10 +61,9 @@ public class Main {
                 giaoDichController.datNganSach();
                 break;
             case 0:
-                // Thoát
                 break;
             default:
-                System.out.println("❌ Lựa chọn không hợp lệ!");
+                System.out.println("Lua chon khong hop le!");
         }
     }
 }

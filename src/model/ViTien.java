@@ -1,9 +1,8 @@
-// model/ViTien.java
 package model;
 
 public class ViTien {
     private String tenVi;
-    private String loaiVi; // Tiền mặt, Thẻ, Ví điện tử
+    private String loaiVi;
     private double soDu;
     private String ghiChu;
 
@@ -13,7 +12,6 @@ public class ViTien {
         this.soDu = soDuBanDau;
     }
 
-    // Getters và Setters
     public String getTenVi() { return tenVi; }
     public void setTenVi(String tenVi) { this.tenVi = tenVi; }
 
@@ -40,6 +38,6 @@ public class ViTien {
 
     @Override
     public String toString() {
-        return String.format("%s (%s) - Số dư: %,.0f₫", tenVi, loaiVi, soDu);
+        return String.format("%s (%s) - So du: %,.0fd", tenVi, loaiVi, soDu);
     }
 }

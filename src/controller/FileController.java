@@ -1,4 +1,3 @@
-// controller/FileController.java
 package controller;
 
 import model.GiaoDich;
@@ -11,27 +10,21 @@ public class FileController {
 
     public void ghiDuLieuRaFile(List<GiaoDich> danhSach) {
         try {
-            // Tạo thư mục data nếu chưa tồn tại
             File directory = new File("data");
             if (!directory.exists()) {
                 directory.mkdirs();
             }
 
-            FileWriter fw = new FileWriter(FILE_NAME);
-            BufferedWriter bw = new BufferedWriter(fw);
-
+            BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME));
             for (GiaoDich gd : danhSach) {
                 bw.write(gd.toFileString());
                 bw.newLine();
             }
-
             bw.close();
-            fw.close();
 
-            System.out.println("✅ Đã lưu dữ liệu vào file!");
-
+            System.out.println("Da luu du lieu vao file.");
         } catch (IOException e) {
-            System.out.println("❌ Lỗi khi ghi file: " + e.getMessage());
+            System.out.println("Loi khi ghi file: " + e.getMessage());
         }
     }
 
@@ -44,9 +37,7 @@ public class FileController {
                 return danhSach;
             }
 
-            FileReader fr = new FileReader(file);
-            BufferedReader br = new BufferedReader(fr);
-
+            BufferedReader br = new BufferedReader(new FileReader(file));
             String line;
             while ((line = br.readLine()) != null) {
                 if (!line.trim().isEmpty()) {
@@ -54,45 +45,36 @@ public class FileController {
                     danhSach.add(gd);
                 }
             }
-
             br.close();
-            fr.close();
 
-            System.out.println("✅ Đã tải " + danhSach.size() + " giao dịch từ file!");
-
+            System.out.println("Da tai " + danhSach.size() + " giao dich tu file.");
         } catch (IOException e) {
-            System.out.println("❌ Lỗi khi đọc file: " + e.getMessage());
+            System.out.println("Loi khi doc file: " + e.getMessage());
         }
 
         return danhSach;
     }
 
-    public void xuatBaoCao(List<GiaoDich> danhSach, String dinhDang) {
+    public void xuatBaoCao(List<GiaoDich> danhSach) {
         String tenFile = "baocao_" + System.currentTimeMillis() + ".txt";
 
         try {
-            FileWriter fw = new FileWriter(tenFile);
-            BufferedWriter bw = new BufferedWriter(fw);
-
-            bw.write("=== BÁO CÁO CHI TIÊU ===\n");
-            bw.write("Ngày xuất: " + new java.util.Date() + "\n");
-            bw.write("Tổng số giao dịch: " + danhSach.size() + "\n\n");
+            BufferedWriter bw = new BufferedWriter(new FileWriter(tenFile));
+            bw.write("=== BAO CAO CHI TIEU ===\n");
+            bw.write("Ngay xuat: " + new java.util.Date() + "\n");
+            bw.write("Tong so giao dich: " + danhSach.size() + "\n\n");
 
             double tong = 0;
             for (GiaoDich gd : danhSach) {
                 bw.write(gd.toString() + "\n");
                 tong += gd.getSoTien();
             }
-
-            bw.write("\nTổng chi tiêu: " + String.format("%,.0f", tong) + "₫\n");
-
+            bw.write("\nTong chi tieu: " + String.format("%,.0fd", tong) + "\n");
             bw.close();
-            fw.close();
 
-            System.out.println("✅ Đã xuất báo cáo ra file: " + tenFile);
-
+            System.out.println("Da xuat bao cao ra file: " + tenFile);
         } catch (IOException e) {
-            System.out.println("❌ Lỗi khi xuất báo cáo: " + e.getMessage());
+            System.out.println("Loi khi xuat bao cao: " + e.getMessage());
         }
     }
 }

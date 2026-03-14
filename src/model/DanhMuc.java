@@ -1,4 +1,3 @@
-// model/DanhMuc.java
 package model;
 
 import java.util.ArrayList;
@@ -11,18 +10,17 @@ public class DanhMuc {
     private double nganSach;
     private List<String> cacGiaoDichLienQuan;
 
-    // Danh sách danh mục mặc định
     public static final List<DanhMuc> DANH_MUC_MAC_DINH = new ArrayList<>();
 
     static {
-        DANH_MUC_MAC_DINH.add(new DanhMuc("Ăn uống", "Chi phí cho đồ ăn, nhà hàng", "🍜", 3000000));
-        DANH_MUC_MAC_DINH.add(new DanhMuc("Di chuyển", "Xăng xe, taxi, bus", "🚗", 1000000));
-        DANH_MUC_MAC_DINH.add(new DanhMuc("Mua sắm", "Quần áo, đồ dùng", "🛍️", 2000000));
-        DANH_MUC_MAC_DINH.add(new DanhMuc("Giải trí", "Xem phim, du lịch", "🎮", 1500000));
-        DANH_MUC_MAC_DINH.add(new DanhMuc("Hóa đơn", "Điện, nước, internet", "📄", 2000000));
-        DANH_MUC_MAC_DINH.add(new DanhMuc("Sức khỏe", "Thuốc men, khám bệnh", "💊", 1000000));
-        DANH_MUC_MAC_DINH.add(new DanhMuc("Giáo dục", "Học phí, sách vở", "📚", 2000000));
-        DANH_MUC_MAC_DINH.add(new DanhMuc("Khác", "Chi phí khác", "📦", 500000));
+        DANH_MUC_MAC_DINH.add(new DanhMuc("An uong",    "Chi phi cho do an, nha hang", "🍜", 3000000));
+        DANH_MUC_MAC_DINH.add(new DanhMuc("Di chuyen",  "Xang xe, taxi, bus",          "🚗", 1000000));
+        DANH_MUC_MAC_DINH.add(new DanhMuc("Mua sam",    "Quan ao, do dung",            "🛍️", 2000000));
+        DANH_MUC_MAC_DINH.add(new DanhMuc("Giai tri",   "Xem phim, du lich",           "🎮", 1500000));
+        DANH_MUC_MAC_DINH.add(new DanhMuc("Hoa don",    "Dien, nuoc, internet",        "📄", 2000000));
+        DANH_MUC_MAC_DINH.add(new DanhMuc("Suc khoe",   "Thuoc men, kham benh",        "💊", 1000000));
+        DANH_MUC_MAC_DINH.add(new DanhMuc("Giao duc",   "Hoc phi, sach vo",            "📚", 2000000));
+        DANH_MUC_MAC_DINH.add(new DanhMuc("Khac",       "Chi phi khac",                "📦",  500000));
     }
 
     public DanhMuc(String tenDanhMuc, String moTa, String icon, double nganSach) {
@@ -33,7 +31,6 @@ public class DanhMuc {
         this.cacGiaoDichLienQuan = new ArrayList<>();
     }
 
-    // Getters và Setters
     public String getTenDanhMuc() { return tenDanhMuc; }
     public void setTenDanhMuc(String tenDanhMuc) { this.tenDanhMuc = tenDanhMuc; }
 
@@ -54,6 +51,6 @@ public class DanhMuc {
 
     @Override
     public String toString() {
-        return icon + " " + tenDanhMuc + " (Ngân sách: " + String.format("%,.0f₫", nganSach) + ")";
+        return icon + " " + tenDanhMuc + " (Ngan sach: " + String.format("%,.0fd", nganSach) + ")";
     }
 }

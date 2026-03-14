@@ -1,4 +1,3 @@
-// utils/DateUtils.java
 package utils;
 
 import java.text.ParseException;
@@ -7,7 +6,7 @@ import java.util.Calendar;
 import java.util.Date;
 
 public class DateUtils {
-    private static final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+    private static final SimpleDateFormat sdf     = new SimpleDateFormat("dd/MM/yyyy");
     private static final SimpleDateFormat sdfTime = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
     public static Date parseDate(String dateStr) {

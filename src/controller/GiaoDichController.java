@@ -1,4 +1,3 @@
-// controller/GiaoDichController.java
 package controller;
 
 import model.GiaoDich;
@@ -36,23 +35,21 @@ public class GiaoDichController {
     }
 
     public void themGiaoDich() {
-        System.out.println("\n➕ THÊM GIAO DỊCH MỚI");
-        System.out.println("─".repeat(40));
+        System.out.println("\nTHEM GIAO DICH MOI");
+        System.out.println("-".repeat(40));
 
-        // Nhập số tiền
         double soTien;
         do {
-            System.out.print("Nhập số tiền (₫): ");
+            System.out.print("Nhap so tien (d): ");
             soTien = scanner.nextDouble();
             scanner.nextLine();
             if (!validator.kiemTraSoTien(soTien)) {
-                System.out.println("❌ Số tiền phải lớn hơn 0!");
+                System.out.println("So tien phai lon hon 0!");
             }
         } while (!validator.kiemTraSoTien(soTien));
 
-        // Chọn danh mục
         menuView.hienThiDanhMuc(DanhMuc.DANH_MUC_MAC_DINH);
-        System.out.print("Chọn danh mục (1-" + DanhMuc.DANH_MUC_MAC_DINH.size() + "): ");
+        System.out.print("Chon danh muc (1-" + DanhMuc.DANH_MUC_MAC_DINH.size() + "): ");
         int chonDanhMuc = scanner.nextInt();
         scanner.nextLine();
 
@@ -60,30 +57,26 @@ public class GiaoDichController {
         if (chonDanhMuc >= 1 && chonDanhMuc <= DanhMuc.DANH_MUC_MAC_DINH.size()) {
             danhMuc = DanhMuc.DANH_MUC_MAC_DINH.get(chonDanhMuc - 1).getTenDanhMuc();
         } else {
-            System.out.print("Nhập tên danh mục khác: ");
+            System.out.print("Nhap ten danh muc khac: ");
             danhMuc = scanner.nextLine();
         }
 
-        // Nhập mô tả
-        System.out.print("Nhập mô tả: ");
+        System.out.print("Nhap mo ta: ");
         String moTa = scanner.nextLine();
 
-        // Nhập phương thức thanh toán
-        System.out.print("Phương thức thanh toán (Tiền mặt/Thẻ/Ví điện tử): ");
+        System.out.print("Phuong thuc thanh toan (Tien mat/The/Vi dien tu): ");
         String phuongThuc = scanner.nextLine();
 
-        // Nhập ghi chú (không bắt buộc)
-        System.out.print("Ghi chú (Enter để bỏ qua): ");
+        System.out.print("Ghi chu (Enter de bo qua): ");
         String ghiChu = scanner.nextLine();
 
-        // Tạo giao dịch mới
         GiaoDich gd = new GiaoDich(soTien, danhMuc, moTa, phuongThuc);
         if (!ghiChu.isEmpty()) {
             gd.setGhiChu(ghiChu);
         }
 
         danhSachGiaoDich.add(gd);
-        menuView.inThongBao("Đã thêm giao dịch thành công!", "success");
+        menuView.inThongBao("Da them giao dich thanh cong!", "success");
     }
 
     public void xemTatCaGiaoDich() {
@@ -92,14 +85,13 @@ public class GiaoDichController {
 
     public void xemGiaoDichTheoDanhMuc() {
         if (danhSachGiaoDich.isEmpty()) {
-            menuView.inThongBao("Chưa có giao dịch nào!", "warning");
+            menuView.inThongBao("Chua co giao dich nao!", "warning");
             return;
         }
 
-        System.out.println("\n📊 CHI TIÊU THEO DANH MỤC");
-        System.out.println("─".repeat(50));
+        System.out.println("\nCHI TIEU THEO DANH MUC");
+        System.out.println("-".repeat(50));
 
-        // Nhóm và tính tổng theo danh mục
         for (DanhMuc dm : DanhMuc.DANH_MUC_MAC_DINH) {
             double tong = 0;
             int dem = 0;
@@ -112,93 +104,95 @@ public class GiaoDichController {
             }
 
             if (tong > 0) {
-                System.out.printf("%s %-15s: %3d gd | %,.0f₫\n",
-                        dm.getIcon(), dm.getTenDanhMuc(), dem, tong);
+                System.out.printf("%-15s: %3d gd | %,.0fd\n",
+                        dm.getTenDanhMuc(), dem, tong);
             }
         }
     }
 
     public void xoaGiaoDich() {
         if (danhSachGiaoDich.isEmpty()) {
-            menuView.inThongBao("Chưa có giao dịch nào!", "warning");
+            menuView.inThongBao("Chua co giao dich nao!", "warning");
             return;
         }
 
         xemTatCaGiaoDich();
-        System.out.print("\nNhập ID giao dịch cần xóa (0 để hủy): ");
+        System.out.print("\nNhap ID giao dich can xoa (0 de huy): ");
         int id = scanner.nextInt();
         scanner.nextLine();
 
         if (id == 0) {
-            menuView.inThongBao("Đã hủy thao tác xóa!", "info");
+            menuView.inThongBao("Da huy thao tac.", "info");
             return;
         }
 
         GiaoDich gdCanXoa = timGiaoDichTheoId(id);
         if (gdCanXoa != null) {
             danhSachGiaoDich.remove(gdCanXoa);
-            menuView.inThongBao("Đã xóa giao dịch ID: " + id, "success");
+            menuView.inThongBao("Da xoa giao dich ID: " + id, "success");
         } else {
-            menuView.inThongBao("Không tìm thấy giao dịch ID: " + id, "error");
+            menuView.inThongBao("Khong tim thay giao dich ID: " + id, "error");
         }
     }
 
     public void suaGiaoDich() {
         if (danhSachGiaoDich.isEmpty()) {
-            menuView.inThongBao("Chưa có giao dịch nào!", "warning");
+            menuView.inThongBao("Chua co giao dich nao!", "warning");
             return;
         }
 
         xemTatCaGiaoDich();
-        System.out.print("\nNhập ID giao dịch cần sửa (0 để hủy): ");
+        System.out.print("\nNhap ID giao dich can sua (0 de huy): ");
         int id = scanner.nextInt();
         scanner.nextLine();
 
         if (id == 0) {
-            menuView.inThongBao("Đã hủy thao tác sửa!", "info");
+            menuView.inThongBao("Da huy thao tac.", "info");
             return;
         }
 
         GiaoDich gdCanSua = timGiaoDichTheoId(id);
         if (gdCanSua == null) {
-            menuView.inThongBao("Không tìm thấy giao dịch ID: " + id, "error");
+            menuView.inThongBao("Khong tim thay giao dich ID: " + id, "error");
             return;
         }
 
         giaoDienView.hienThiChiTietGiaoDich(gdCanSua);
-        System.out.println("\n✏️  SỬA THÔNG TIN (Enter để giữ nguyên)");
+        System.out.println("\nSUA THONG TIN (Enter de giu nguyen)");
 
-        // Sửa số tiền
-        System.out.print("Số tiền mới (" + String.format("%,.0f", gdCanSua.getSoTien()) + "₫): ");
+        System.out.print("So tien moi (" + String.format("%,.0fd", gdCanSua.getSoTien()) + "): ");
         String input = scanner.nextLine();
         if (!input.isEmpty()) {
-            double soTienMoi = Double.parseDouble(input);
-            if (validator.kiemTraSoTien(soTienMoi)) {
-                gdCanSua.setSoTien(soTienMoi);
+            try {
+                double soTienMoi = Double.parseDouble(input);
+                if (validator.kiemTraSoTien(soTienMoi)) {
+                    gdCanSua.setSoTien(soTienMoi);
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("So tien khong hop le, giu nguyen gia tri cu.");
             }
         }
 
-        // Sửa mô tả
-        System.out.print("Mô tả mới (" + gdCanSua.getMoTa() + "): ");
+        System.out.print("Mo ta moi (" + gdCanSua.getMoTa() + "): ");
         input = scanner.nextLine();
         if (!input.isEmpty()) {
             gdCanSua.setMoTa(input);
         }
 
-        menuView.inThongBao("Đã cập nhật giao dịch!", "success");
+        menuView.inThongBao("Da cap nhat giao dich!", "success");
     }
 
     public void timKiemGiaoDich() {
         if (danhSachGiaoDich.isEmpty()) {
-            menuView.inThongBao("Chưa có giao dịch nào!", "warning");
+            menuView.inThongBao("Chua co giao dich nao!", "warning");
             return;
         }
 
-        System.out.println("\n🔍 TÌM KIẾM GIAO DỊCH");
-        System.out.println("1. Tìm theo mô tả");
-        System.out.println("2. Tìm theo danh mục");
-        System.out.println("3. Tìm theo khoảng tiền");
-        System.out.print("Chọn cách tìm: ");
+        System.out.println("\nTIM KIEM GIAO DICH");
+        System.out.println("1. Tim theo mo ta");
+        System.out.println("2. Tim theo danh muc");
+        System.out.println("3. Tim theo khoang tien");
+        System.out.print("Chon cach tim: ");
         int luaChon = scanner.nextInt();
         scanner.nextLine();
 
@@ -206,7 +200,7 @@ public class GiaoDichController {
 
         switch (luaChon) {
             case 1:
-                System.out.print("Nhập từ khóa: ");
+                System.out.print("Nhap tu khoa: ");
                 String tuKhoa = scanner.nextLine().toLowerCase();
                 for (GiaoDich gd : danhSachGiaoDich) {
                     if (gd.getMoTa().toLowerCase().contains(tuKhoa)) {
@@ -214,9 +208,8 @@ public class GiaoDichController {
                     }
                 }
                 break;
-
             case 2:
-                System.out.print("Nhập tên danh mục: ");
+                System.out.print("Nhap ten danh muc: ");
                 String danhMuc = scanner.nextLine();
                 for (GiaoDich gd : danhSachGiaoDich) {
                     if (gd.getDanhMuc().equalsIgnoreCase(danhMuc)) {
@@ -224,46 +217,43 @@ public class GiaoDichController {
                     }
                 }
                 break;
-
             case 3:
-                System.out.print("Nhập số tiền từ: ");
+                System.out.print("Nhap so tien tu: ");
                 double tu = scanner.nextDouble();
-                System.out.print("Nhập số tiền đến: ");
+                System.out.print("Nhap so tien den: ");
                 double den = scanner.nextDouble();
                 scanner.nextLine();
-
                 for (GiaoDich gd : danhSachGiaoDich) {
                     if (gd.getSoTien() >= tu && gd.getSoTien() <= den) {
                         ketQua.add(gd);
                     }
                 }
                 break;
-
             default:
-                menuView.inThongBao("Lựa chọn không hợp lệ!", "error");
+                menuView.inThongBao("Lua chon khong hop le!", "error");
                 return;
         }
 
         if (ketQua.isEmpty()) {
-            menuView.inThongBao("Không tìm thấy kết quả phù hợp!", "info");
+            menuView.inThongBao("Khong tim thay ket qua phu hop!", "info");
         } else {
-            menuView.inThongBao("Tìm thấy " + ketQua.size() + " kết quả:", "info");
+            menuView.inThongBao("Tim thay " + ketQua.size() + " ket qua:", "info");
             giaoDienView.hienThiDanhSachGiaoDich(ketQua);
         }
     }
 
     public void locGiaoDichTheoNgay() {
         if (danhSachGiaoDich.isEmpty()) {
-            menuView.inThongBao("Chưa có giao dịch nào!", "warning");
+            menuView.inThongBao("Chua co giao dich nao!", "warning");
             return;
         }
 
-        System.out.println("\n📅 LỌC GIAO DỊCH THEO NGÀY");
-        System.out.println("1. Hôm nay");
-        System.out.println("2. 7 ngày gần nhất");
-        System.out.println("3. Tháng này");
-        System.out.println("4. Tùy chọn ngày");
-        System.out.print("Chọn: ");
+        System.out.println("\nLOC GIAO DICH THEO NGAY");
+        System.out.println("1. Hom nay");
+        System.out.println("2. 7 ngay gan nhat");
+        System.out.println("3. Thang nay");
+        System.out.println("4. Tuy chon ngay");
+        System.out.print("Chon: ");
         int luaChon = scanner.nextInt();
         scanner.nextLine();
 
@@ -284,58 +274,57 @@ public class GiaoDichController {
                 ngayKetThuc = DateUtils.getLastDayOfMonth(new Date());
                 break;
             case 4:
-                System.out.print("Nhập ngày bắt đầu (dd/MM/yyyy): ");
-                String ngayBD = scanner.nextLine();
-                System.out.print("Nhập ngày kết thúc (dd/MM/yyyy): ");
-                String ngayKT = scanner.nextLine();
-
-                ngayBatDau = DateUtils.parseDate(ngayBD);
-                ngayKetThuc = DateUtils.parseDate(ngayKT);
+                System.out.print("Nhap ngay bat dau (dd/MM/yyyy): ");
+                ngayBatDau = DateUtils.parseDate(scanner.nextLine());
+                System.out.print("Nhap ngay ket thuc (dd/MM/yyyy): ");
+                ngayKetThuc = DateUtils.parseDate(scanner.nextLine());
                 if (ngayKetThuc != null) {
                     ngayKetThuc = DateUtils.getEndOfDay(ngayKetThuc);
                 }
                 break;
             default:
-                menuView.inThongBao("Lựa chọn không hợp lệ!", "error");
+                menuView.inThongBao("Lua chon khong hop le!", "error");
                 return;
         }
 
         if (ngayBatDau == null || ngayKetThuc == null) {
-            menuView.inThongBao("Ngày không hợp lệ!", "error");
+            menuView.inThongBao("Ngay khong hop le!", "error");
             return;
         }
 
         List<GiaoDich> ketQua = new ArrayList<>();
         for (GiaoDich gd : danhSachGiaoDich) {
-            if (gd.getNgayTao().after(ngayBatDau) && gd.getNgayTao().before(ngayKetThuc)) {
+            Date ngay = gd.getNgayTao();
+            if (!ngay.before(ngayBatDau) && !ngay.after(ngayKetThuc)) {
                 ketQua.add(gd);
             }
         }
 
         if (ketQua.isEmpty()) {
-            menuView.inThongBao("Không có giao dịch trong khoảng thời gian này!", "info");
+            menuView.inThongBao("Khong co giao dich trong khoang thoi gian nay!", "info");
         } else {
-            menuView.inThongBao("Có " + ketQua.size() + " giao dịch:", "info");
+            menuView.inThongBao("Co " + ketQua.size() + " giao dich:", "info");
             giaoDienView.hienThiDanhSachGiaoDich(ketQua);
         }
     }
 
     public void datNganSach() {
-        System.out.println("\n🎯 ĐẶT NGÂN SÁCH CHO DANH MỤC");
+        System.out.println("\nDAT NGAN SACH CHO DANH MUC");
         menuView.hienThiDanhMuc(DanhMuc.DANH_MUC_MAC_DINH);
 
-        System.out.print("Chọn danh mục (1-" + DanhMuc.DANH_MUC_MAC_DINH.size() + "): ");
+        System.out.print("Chon danh muc (1-" + DanhMuc.DANH_MUC_MAC_DINH.size() + "): ");
         int chon = scanner.nextInt();
         scanner.nextLine();
 
         if (chon >= 1 && chon <= DanhMuc.DANH_MUC_MAC_DINH.size()) {
             DanhMuc dm = DanhMuc.DANH_MUC_MAC_DINH.get(chon - 1);
-            System.out.print("Nhập ngân sách cho " + dm.getTenDanhMuc() + ": ");
+            System.out.print("Nhap ngan sach cho " + dm.getTenDanhMuc() + ": ");
             double nganSach = scanner.nextDouble();
             scanner.nextLine();
-
             dm.setNganSach(nganSach);
-            menuView.inThongBao("Đã đặt ngân sách thành công!", "success");
+            menuView.inThongBao("Da dat ngan sach thanh cong!", "success");
+        } else {
+            menuView.inThongBao("Lua chon khong hop le!", "error");
         }
     }
 
